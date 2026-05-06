@@ -23,3 +23,5 @@ nodes:
     args: --serialport /dev/ttyACM0 --config AHControl/config/r_hand.toml
     inputs:
       mj_joints_pos: hand_simulation/mj_joints_pos
+
+#zhushi
