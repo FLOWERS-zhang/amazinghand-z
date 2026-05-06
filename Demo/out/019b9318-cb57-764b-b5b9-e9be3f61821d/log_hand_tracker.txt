@@ -1,0 +1,17 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1767699436.980508   15960 gl_context_egl.cc:85] Successfully initialized EGL. Major : 1 Minor: 5
+I0000 00:00:1767699437.090126   16079 gl_context.cc:369] GL version: 3.2 (OpenGL ES 3.2 NVIDIA 580.95.05), renderer: NVIDIA GeForce RTX 3050 Laptop GPU/PCIe/SSE2
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1767699437.116271   16077 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1767699437.125403   16075 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1767699437.508044   16078 landmark_projection_calculator.cc:186] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+Traceback (most recent call last):
+  File "/home/zjh/project/AmazingHand/Demo/HandTracking/HandTracking/main.py", line 517, in <module>
+    main()
+  File "/home/zjh/project/AmazingHand/Demo/HandTracking/HandTracking/main.py", line 488, in main
+    frame, r_res, l_res = process_img(hands, frame)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/zjh/project/AmazingHand/Demo/HandTracking/HandTracking/main.py", line 237, in process_img
+    print(l_res['bend_ratios'])
+          ~~~~~^^^^^^^^^^^^^^^
+TypeError: list indices must be integers or slices, not str

@@ -1,0 +1,11 @@
+Simulation Node Started...
+X Error of failed request:  GLXBadContext
+  Major opcode of failed request:  152 (GLX)
+  Minor opcode of failed request:  4 (X_GLXDestroyContext)
+  Serial number of failed request:  2507
+  Current serial number in output stream:  2507
+X Error of failed request:  GLXBadContext
+  Major opcode of failed request:  152 (GLX)
+  Minor opcode of failed request:  4 (X_GLXDestroyContext)
+  Serial number of failed request:  2507
+  Current serial number in output stream:  2507

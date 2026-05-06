@@ -1,0 +1,9 @@
+# 忽略所有训练输出
+outputs/
+
+# 忽略数据集文件夹中的大型数据目录
+Demo/target/
+
+# 忽略 Python 缓存
+__pycache__/
+*.pyc

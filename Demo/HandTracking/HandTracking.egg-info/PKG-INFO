@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: HandTracking
+Version: 0.1.0
+Summary: Add your description here
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: dora-rs>=0.3.11
+Requires-Dist: loop-rate-limiters>=1.1.2
+Requires-Dist: mediapipe>=0.10.14
+
+# Hand tracking node
+# 手部跟踪节点（手跟踪遥操作）
+Opens the webcam and track the (right) hand keypoints using Mediapipe.
+打开摄像头并使用 Mediapipe 跟踪（右手）手部关键点。
