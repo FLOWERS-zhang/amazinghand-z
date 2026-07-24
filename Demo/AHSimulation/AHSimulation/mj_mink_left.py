@@ -272,21 +272,25 @@ class Client:
             self.data.joint(joint.as_py()).qpos[0] = goal_position[i].as_py()
 
     def write_mocap_pos(self, hand):
+        """将手部追踪的指尖位置映射到 MuJoCo mocap 目标.
 
-        #please, a method to access the mocap objects by name...
+        映射公式: mocap = tracking_pos * SCALE + OFFSET
+        - SCALE_XY=1.5: xy放大系数 / SCALE_Z=2.0: z方向放大系数（需要更大动力范围来覆盖弯曲→伸直）
+        - z偏移: 控制指尖基准位置，值越大手指越伸展
+        """
 
         if "l_tip1" in hand[0]:
             [x,y,z]=hand[0]['l_tip1'].values
-            self.data.mocap_pos[0]=[x.as_py()*1.5+0.025,y.as_py()*1.5-0.022,z.as_py()*1.5+0.098]
+            self.data.mocap_pos[0]=[x.as_py()*1.5+0.025,y.as_py()*1.5-0.022,z.as_py()*2.0+0.075]
         if "l_tip2" in hand[0]:
             [x,y,z]=hand[0]['l_tip2'].values
-            self.data.mocap_pos[1]=[x.as_py()*1.5+0.025,y.as_py()*1.5+0.009,z.as_py()*1.5+0.092]
+            self.data.mocap_pos[1]=[x.as_py()*1.5+0.025,y.as_py()*1.5+0.009,z.as_py()*2.0+0.068]
         if "l_tip3" in hand[0]:
             [x,y,z]=hand[0]['l_tip3'].values
-            self.data.mocap_pos[2]=[x.as_py()*1.5+0.025,y.as_py()*1.5+0.040,z.as_py()*1.5+0.082]
+            self.data.mocap_pos[2]=[x.as_py()*1.5+0.025,y.as_py()*1.5+0.040,z.as_py()*2.0+0.060]
         if "l_tip4" in hand[0]:
             [x,y,z]=hand[0]['l_tip4'].values
-            self.data.mocap_pos[3]=[x.as_py()*1.5+0.024,y.as_py()*1.5-0.019,z.as_py()*1.5+0.017]
+            self.data.mocap_pos[3]=[x.as_py()*1.5+0.024,y.as_py()*1.5-0.019,z.as_py()*2.0+0.014]
 
 
     def write_mocap_quat(self, hand):
